@@ -298,8 +298,6 @@ const STRINGS = {
   opensBrowser: ['It opens in the browser', 'Si apre nel browser'],
   saved: ['Saved', 'Salvato'],
   // Solo del mockup, non va nell'app
-  toneBold: ['As it is', "Com'è ora"],
-  toneCalm: ['Calmer', 'Più calmo'],
   mockupOptions: ['Mockup options', 'Opzioni del mockup'],
   notifyCheers: ['Cheers', 'Tifo'],
   notifyCheersHint: ['Someone cheers for you while you are out', 'Qualcuno fa il tifo mentre sei fuori'],

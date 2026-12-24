@@ -38,7 +38,7 @@ function flowScreen({ flow, step, expired }) {
   return {
     status: 'ink',
     html: `${stackHeader('')}${scroller(`flow-${flow}-${step}`, `<div data-submit="flowNext" class="flex flex-col gap-5">
-        <div><h1 class="font-display font-bold ${calmer('text-[44px] leading-[46px]', 'text-[34px] leading-9')}">${t(code ? 'codeTitle' : title)}</h1>
+        <div><h1 class="font-display font-bold text-[34px] leading-9">${t(code ? 'codeTitle' : title)}</h1>
           ${code || text ? `<p class="text-base text-muted mt-2">${code ? t('codeText', { email: `<span class="font-semibold text-ink">${esc(flowEmail(flow) || '')}</span>` }) : t(text)}</p>` : ''}</div>
         ${expired ? notice('lock', t('sessionExpired'), t('sessionExpiredText')) : ''}${body}</div>`, 'px-5 pb-8')}`,
   };
@@ -72,7 +72,7 @@ function welcomeScreen({ step }) {
   return {
     status: 'ink',
     html: `<header class="pt-safe px-3 h-[106px] flex flex-row items-center">${step ? iconButton('chevron-left', t('back'), act('back'), 'text-ink') : ''}${progress}</header>
-      ${scroller(`welcome-${step}`, `<div data-submit="welcomeNext" class="flex flex-col gap-6"><div><h1 class="font-display font-bold ${calmer('text-[44px] leading-[46px]', 'text-[34px] leading-9')}">${t(title)}</h1><p class="text-base text-muted mt-2">${t(text)}</p></div>${body()}</div>`, 'px-5 pb-4')}
+      ${scroller(`welcome-${step}`, `<div data-submit="welcomeNext" class="flex flex-col gap-6"><div><h1 class="font-display font-bold text-[34px] leading-9">${t(title)}</h1><p class="text-base text-muted mt-2">${t(text)}</p></div>${body()}</div>`, 'px-5 pb-4')}
       <div class="px-5 pt-3 pb-safe"><div class="pb-3">${button(t('next'), { on: act('welcomeNext'), cls: 'w-full' })}</div></div>`,
   };
 }

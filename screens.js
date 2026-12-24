@@ -338,12 +338,12 @@ function recapScreen({ id, history }) {
         <div class="flex-1 rounded-card bg-people-soft p-4 flex flex-col"><span class="font-display font-bold text-5xl leading-none text-people-ink">${met}</span><span class="text-[15px] mt-1">${t(met === 1 ? 'met1' : 'met')}</span></div>
         <div class="flex-1 rounded-card bg-cheer-soft p-4 flex flex-col"><span class="font-display font-bold text-5xl leading-none text-cheer-ink">${cheers}</span><span class="text-[15px] mt-1">${t(cheers === 1 ? 'cheersGot1' : 'cheersGot')}</span></div></div>`
     : '';
-  const numbers = `<div class="flex flex-col gap-4">${sectionTitle(t('yourNumbers'))}
+  const numbers = `<div class="flex flex-col gap-4">${sectionTitle(t('yourNumbers'), '', 'text-2xl')}
       <div class="flex flex-row gap-4">${stat(distValue(activity.km), t('distance'), t(isMi() ? 'mi' : 'km'))}${stat(clock(activity.sec), t('time'))}</div>
       <div class="flex flex-row gap-4">${isRide
         ? `${stat(speedOf(activity.km, activity.sec), t('avgSpeed'), unitSpeed())}<div class="flex-1"></div>`
         : `${stat(paceOf(activity.km, activity.sec), t('avgPace'), unitPace())}${stat(speedOf(activity.km, activity.sec), t('avgSpeed'), unitSpeed())}`}</div></div>`;
-  const route = `<div class="flex flex-col gap-3">${sectionTitle(t('yourRoute'))}
+  const route = `<div class="flex flex-col gap-3">${sectionTitle(t('yourRoute'), '', 'text-2xl')}
       <div class="relative h-60 rounded-card overflow-hidden bg-map-land">${activity.id === 'a1'
         ? `<div class="absolute w-[780px] h-[1200px]" style="left:50%;top:50%;transform:translate(-490px,-640px) scale(.48);transform-origin:490px 640px">${mapWorld()}${routeLine(14)}</div>`
         : `<div class="absolute inset-0 flex items-center justify-center">${routeThumb(activity, 'w-52 h-52')}</div>`}</div></div>`;
@@ -370,7 +370,7 @@ const activityRow = (a) => {
   return `<button type="button" ${on} class="w-full flex flex-row items-center gap-4 py-3 text-left active:opacity-60">
       <span class="w-[72px] h-[72px] rounded-card ${picked ? 'bg-me-soft' : 'bg-surface'} flex items-center justify-center shrink-0">${routeThumb(a, 'w-14 h-14')}</span>
       <span class="flex-1 min-w-0 flex flex-col"><span class="flex flex-row items-center gap-1.5 text-[15px] text-muted">${sportMark(a.sport)}<span>${dayLabel(a.ago)}</span>${state.hidden.includes(a.id) ? `<span role="img" aria-label="${t('hiddenLabel')}" class="flex">${icon('eye-off', 'w-5 h-5')}</span>` : ''}</span>
-        <span class="font-display font-semibold ${calmer('text-[30px] leading-8', 'text-2xl leading-7')} tabular-nums">${dist(a.km)}</span>
+        <span class="font-display font-semibold text-2xl leading-7 tabular-nums">${dist(a.km)}</span>
         <span class="text-[15px] ${person ? 'text-people-ink font-medium' : 'text-muted'}">${person ? t('withName', { name: joinNames(people, 2) }) : t('onYourOwn')}</span></span>
       ${picking ? checkMark(picked) : person ? `<span class="flex flex-row shrink-0">${face(person, 'w-12 h-12')}${others ? `<span class="w-7 h-7 -ml-4 self-end rounded-full border-2 border-bg bg-people text-on-people flex items-center justify-center text-[13px] font-bold">+${others}</span>` : ''}</span>` : ''}</button>`;
 };
@@ -378,7 +378,7 @@ const activityRow = (a) => {
 const pickHeader = (list) => {
   const n = state.picked.length;
   return `<header class="pt-safe px-3 flex flex-row items-center gap-1">${iconButton('x', t('cancel'), act('stopPicking'), 'text-ink')}
-      <h1 class="flex-1 font-display font-bold ${calmer('text-[28px]', 'text-2xl')} leading-[56px]">${n === 1 ? t('selected1') : t('selected', { n })}</h1>
+      <h1 class="flex-1 font-display font-bold text-2xl leading-[56px]">${n === 1 ? t('selected1') : t('selected', { n })}</h1>
       ${button(t(n && n === list.length ? 'selectNone' : 'selectAll'), { variant: 'plain', size: 'sm', on: act('pickAll') })}</header>`;
 };
 const pickBar = (archive) => {
@@ -498,22 +498,21 @@ function friendScreen({ id }) {
   const person = PEOPLE[id];
   const running = runnerOf(id);
   const together = outingsWith(id);
-  const big = calmer('text-5xl', 'text-4xl');
   const shared = FRIEND_ACTIVITIES[id];
   const item = (a) => `<div class="flex flex-row items-center gap-4 py-3">
       <span class="w-[72px] h-[72px] rounded-card bg-surface flex items-center justify-center shrink-0">${routeThumb(a, 'w-14 h-14', 'var(--c-people)')}</span>
       <span class="flex-1 min-w-0 flex flex-col"><span class="flex flex-row items-center gap-1.5 text-[15px] text-muted">${sportMark(a.sport)}<span>${dayLabel(a.ago)}</span></span>
-        <span class="font-display font-semibold ${calmer('text-[30px] leading-8', 'text-2xl leading-7')} tabular-nums">${dist(a.km)}</span><span class="text-[15px] text-muted tabular-nums">${clock(a.sec)}</span></span>
+        <span class="font-display font-semibold text-2xl leading-7 tabular-nums">${dist(a.km)}</span><span class="text-[15px] text-muted tabular-nums">${clock(a.sec)}</span></span>
       <button type="button" ${act('highFive', a.id)} aria-pressed="${highFived(a)}" aria-label="${t('highFive')}, ${highFiveCount(a)}" class="h-12 px-4 rounded-full flex flex-row items-center gap-1.5 text-base font-bold active:opacity-70 ${highFived(a) ? 'bg-cheer text-on-cheer' : 'bg-surface-2 text-ink'}">${icon('hand-stop')}<span class="tabular-nums">${highFiveCount(a)}</span></button></div>`;
   return {
     status: 'ink',
     html: scroller(`friend-${id}`, `<section class="bg-people-soft pt-safe px-5 pb-5 rounded-b-sheet flex flex-col gap-5">
         <div class="h-12 flex flex-row items-center justify-between -mx-2">${iconButton('chevron-left', t('back'), act('back'), 'text-ink')}${iconButton('dots', t('more'), act('friendMenu', id), 'text-ink')}</div>
-        <div class="flex flex-row items-center gap-4">${face(person, 'w-24 h-24', running ? `border-4 ${SPORT_COLOR[running.sport].ring}` : '')}<div class="flex-1 min-w-0"><h1 class="font-display font-bold ${calmer('text-[40px] leading-10', 'text-[32px] leading-9')}">${person.full}</h1><p class="text-base">${running ? t(running.sport === 'CYCLING' ? 'ridingNow' : 'runningNow') : friendsSince(id)}</p></div></div>
+        <div class="flex flex-row items-center gap-4">${face(person, 'w-24 h-24', running ? `border-4 ${SPORT_COLOR[running.sport].ring}` : '')}<div class="flex-1 min-w-0"><h1 class="font-display font-bold text-[32px] leading-9">${person.full}</h1><p class="text-base">${running ? t(running.sport === 'CYCLING' ? 'ridingNow' : 'runningNow') : friendsSince(id)}</p></div></div>
         <div class="flex flex-col gap-3">${button(t('message'), { variant: 'people', iconName: 'message-circle', on: act('chat', id), cls: 'w-full' })}${running ? button(t('seeOnMap'), { variant: 'plain', iconName: 'map-2', on: act('findOnMap', running.id), cls: 'w-full' }) : ''}</div>
       </section>
       <div class="px-5 pt-6 pb-8 flex flex-col gap-6">
-        <div class="flex flex-row gap-4">${stat(together.length, t(together.length === 1 ? 'outings1' : 'outings'), '', big)}${stat(together.reduce((sum, [, min]) => sum + min, 0), t('sideBySide'), '', big)}</div>
+        <div class="flex flex-row gap-4">${stat(together.length, t(together.length === 1 ? 'outings1' : 'outings'), '', 'text-4xl')}${stat(together.reduce((sum, [, min]) => sum + min, 0), t('sideBySide'), '', 'text-4xl')}</div>
         <div>${sectionTitle(t('shares', { name: person.name }))}${shared.length
           ? `<p class="text-[15px] text-muted">${totals(shared)}</p>${shared.map(item).join('')}`
           : `<p class="text-base text-muted pt-2">${t('sharesNothing', { name: person.name })}</p>`}</div>
@@ -527,16 +526,15 @@ function profileScreen() {
   const active = state.account === 'active';
   const km = myActivities().reduce((sum, a) => sum + a.km, 0);
   const earned = BADGES.filter((b) => isEarned(b.id));
-  const big = calmer('text-5xl', 'text-4xl');
   const shown = [...earned, ...BADGES.filter((b) => !isEarned(b.id))].slice(0, 4);
   return {
     status: 'ink',
     html: `${stackHeader('')}${scroller('profile', `
-      <div class="flex flex-row items-center gap-4">${meFace('w-24 h-24')}<div class="flex-1 min-w-0"><h1 class="font-display font-bold ${calmer('text-[40px] leading-10', 'text-[32px] leading-9')}">${ME.full}</h1><button type="button" ${act('open', 'editProfile')} class="h-11 text-base font-semibold text-me-ink active:opacity-60">${t('editProfile')}</button></div></div>
-      <div class="flex flex-row gap-4 py-5">${stat(myActivities().length, t('statActivities'), '', big)}${stat(distValue(km, 0), t(isMi() ? 'mi' : 'km'), '', big)}${stat(active ? state.friends.length : 0, t('statFriends'), '', big)}</div>
+      <div class="flex flex-row items-center gap-4">${meFace('w-24 h-24')}<div class="flex-1 min-w-0"><h1 class="font-display font-bold text-[32px] leading-9">${ME.full}</h1><button type="button" ${act('open', 'editProfile')} class="h-11 text-base font-semibold text-me-ink active:opacity-60">${t('editProfile')}</button></div></div>
+      <div class="flex flex-row gap-4 py-5">${stat(myActivities().length, t('statActivities'), '', 'text-4xl')}${stat(distValue(km, 0), t(isMi() ? 'mi' : 'km'), '', 'text-4xl')}${stat(active ? state.friends.length : 0, t('statFriends'), '', 'text-4xl')}</div>
       <button type="button" ${act('open', 'badges')} class="w-full rounded-card bg-surface p-4 text-left active:bg-surface-2 flex flex-col gap-2"><span class="flex flex-row items-center justify-between"><span class="font-display font-semibold text-2xl">${t('badges')}</span><span class="flex flex-row items-center gap-1 text-[15px] text-muted">${t('badgesCount', { n: earned.length, t: BADGES.length })}${chevron()}</span></span>
         <span class="flex flex-row justify-between">${shown.map((b) => badgeSign(b, 'sm')).join('')}</span></button>
-      <div class="pt-6 flex flex-col ${calmer('', 'gap-2')}">${sectionTitle(t('visTitle'))}${group(visibilityRow())}</div>
+      <div class="pt-6 flex flex-col gap-2">${sectionTitle(t('visTitle'))}${group(visibilityRow())}</div>
       <div class="pt-4 flex flex-col gap-3">${sectionTitle(t('appearance'))}${segmented([['system', t('themeSystem')], ['light', t('themeLight')], ['dark', t('themeDark')]], state.theme, 'theme')}
         <p class="text-base font-medium pt-1">${t('language')}</p>${segmented([['en', 'English'], ['it', 'Italiano']], state.lang, 'lang')}
         <p class="text-base font-medium pt-1">${t('units')}</p>${segmented([['km', 'km'], ['mi', 'mi']], state.units, 'units')}</div>
@@ -546,7 +544,7 @@ function profileScreen() {
         ${row({ lead: rowIcon('file-text'), title: t('privacyPolicy'), tail: chevron(), on: act('toast', 'opensBrowser') })}
         ${row({ lead: rowIcon('logout'), title: t('logOut'), on: act('logout') })}
         ${row({ lead: rowIcon('trash', 'text-negative-ink'), title: t('deleteAccount'), tone: 'text-negative-ink', on: act('flow', 'deleteAccount') })}`)}
-        <div class="phone-only pt-5">${segmented([['bold', t('toneBold')], ['calm', t('toneCalm')]], state.tone, 'tone')}${row({ lead: rowIcon('settings', 'text-muted'), title: t('mockupOptions'), tone: 'text-muted', tail: chevron(), on: act('panel') })}</div></div>`, 'px-5 pb-8')}`,
+        <div class="phone-only">${row({ lead: rowIcon('settings', 'text-muted'), title: t('mockupOptions'), tone: 'text-muted', tail: chevron(), on: act('panel') })}</div></div>`, 'px-5 pb-8')}`,
   };
 }
 

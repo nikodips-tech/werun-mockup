@@ -58,13 +58,6 @@ const dayInline = (ago) => {
   return ago < 2 ? label.toLowerCase() : `on ${label}`;
 };
 
-// --- Tono: in prova, forte ovunque oppure più calmo dove ci si ferma a leggere ----------------------
-
-const CALM_SCREENS = ['activities', 'archive', 'people', 'chat', 'friend', 'profile', 'badges', 'editProfile', 'notifications', 'security', 'flow', 'welcome'];
-const isCalm = () => state.tone === 'calm' && CALM_SCREENS.includes(currentRoute().name);
-const calmer = (bold, calm) => (isCalm() ? calm : bold);
-/** Voci dello stesso argomento: nel tono calmo stanno insieme in una card. */
-const group = (rows) => (isCalm() ? `<div class="rounded-card bg-surface px-4 py-1">${rows}</div>` : rows);
 
 // --- Pezzi piccoli ----------------------------------------------------------
 
@@ -100,7 +93,7 @@ const chip = (label, active, on, sport) =>
 /** Scelta tra poche opzioni affiancate. */
 const segmented = (options, value, actName) =>
   `<div class="flex flex-row p-1 gap-1 rounded-2xl bg-surface-2">${options
-    .map(([id, label]) => `<button type="button" ${act(actName, id)} aria-pressed="${id === value}" class="flex-1 h-10 rounded-xl text-[15px] font-semibold ${id === value ? `${calmer('bg-bg', 'bg-surface')} text-ink` : 'text-muted active:opacity-60'}">${label}</button>`)
+    .map(([id, label]) => `<button type="button" ${act(actName, id)} aria-pressed="${id === value}" class="flex-1 h-10 rounded-xl text-[15px] font-semibold ${id === value ? `bg-surface text-ink` : 'text-muted active:opacity-60'}">${label}</button>`)
     .join('')}</div>`;
 
 const toggle = (on) =>
@@ -114,9 +107,12 @@ const row = ({ lead, title, sub, tail = '', on, tone = 'text-ink', label }) => {
 };
 const rowIcon = (name, cls = 'text-ink') => `<span class="w-8 flex items-center ${cls}">${icon(name)}</span>`;
 const chevron = () => icon('chevron-right', 'w-5 h-5 text-faint');
+/** Card che tiene insieme le righe dello stesso argomento. */
+const group = (rows) => `<div class="rounded-card bg-surface px-4 py-1">${rows}</div>`;
 
-const sectionTitle = (text, tail = '') =>
-  `<div class="flex flex-row items-end justify-between gap-3"><h2 class="font-display font-semibold ${calmer('text-2xl', 'text-xl')} leading-tight">${text}</h2>${tail}</div>`;
+/** Nel riepilogo, che è una schermata forte, il titolo è più grande. */
+const sectionTitle = (text, tail = '', size = 'text-xl') =>
+  `<div class="flex flex-row items-end justify-between gap-3"><h2 class="font-display font-semibold ${size} leading-tight">${text}</h2>${tail}</div>`;
 
 const bubble = (n, cls = 'bg-people text-on-people') =>
   `<span class="min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center text-[13px] font-bold ${cls}">${n}</span>`;
@@ -248,16 +244,16 @@ const progressBar = (n, of) =>
 
 /** Titolo delle voci principali, con l'avatar che porta al profilo. */
 const topBar = (title) => `<header class="pt-safe px-5 flex flex-row items-center justify-between">
-  <h1 class="font-display font-bold ${calmer('text-[40px]', 'text-[32px]')} leading-[56px]">${title}</h1>${profileButton()}</header>`;
+  <h1 class="font-display font-bold text-[32px] leading-[56px]">${title}</h1>${profileButton()}</header>`;
 const profileButton = () =>
   `<button type="button" ${act('open', 'profile')} aria-label="${t('myProfile')}" class="active:opacity-70 rounded-full">${meFace('w-11 h-11', 'border-[3px] border-bg')}</button>`;
 const stackHeader = (title, tail = '') => `<header class="pt-safe px-3 flex flex-row items-center gap-1">
-  ${iconButton('chevron-left', t('back'), act('back'), 'text-ink')}${title ? `<h1 class="flex-1 font-display font-bold ${calmer('text-[28px]', 'text-2xl')} leading-[56px]">${title}</h1>` : '<span class="flex-1 h-14"></span>'}${tail}</header>`;
+  ${iconButton('chevron-left', t('back'), act('back'), 'text-ink')}${title ? `<h1 class="flex-1 font-display font-bold text-2xl leading-[56px]">${title}</h1>` : '<span class="flex-1 h-14"></span>'}${tail}</header>`;
 
 const tabBar = () => {
   const pending = peopleCount();
   const items = [['activities', 'route-2', 'tabActivities'], ['map', 'map-2', 'tabMap'], ['people', 'message-circle', 'tabPeople']];
-  return `<nav class="flex flex-row ${calmer('bg-bg', 'bg-surface')} border-t border-border pb-safe px-3">${items
+  return `<nav class="flex flex-row ${state.tab === 'map' ? 'bg-bg' : 'bg-surface'} border-t border-border pb-safe px-3">${items
     .map(([id, iconName, key]) => {
       const active = state.tab === id;
       return `<button type="button" ${act('tab', id)} ${active ? 'aria-current="page"' : ''} class="flex-1 h-16 flex flex-col items-center justify-center gap-0.5 active:opacity-60 ${active ? 'text-me-ink' : 'text-muted'}"><span class="flex flex-row">${icon(iconName, 'w-7 h-7', active ? 2.4 : 2)}${id === 'people' && pending ? `<span class="-ml-2 -mt-1.5">${bubble(pending)}</span>` : ''}</span><span class="text-[13px] font-semibold">${t(key)}</span></button>`;
@@ -266,7 +262,7 @@ const tabBar = () => {
 };
 
 const emptyState = (iconName, title, text, action = '') =>
-  `<div class="flex-1 px-8 py-10 flex flex-col items-center justify-center gap-3"><span class="w-20 h-20 rounded-full bg-me-soft text-me-ink flex items-center justify-center">${icon(iconName, 'w-10 h-10')}</span><h2 class="font-display font-bold ${calmer('text-[32px] leading-9', 'text-[28px] leading-8')} text-center">${title}</h2><p class="text-base text-muted text-center">${text}</p>${action ? `<div class="pt-3">${action}</div>` : ''}</div>`;
+  `<div class="flex-1 px-8 py-10 flex flex-col items-center justify-center gap-3"><span class="w-20 h-20 rounded-full bg-me-soft text-me-ink flex items-center justify-center">${icon(iconName, 'w-10 h-10')}</span><h2 class="font-display font-bold text-[28px] leading-8 text-center">${title}</h2><p class="text-base text-muted text-center">${text}</p>${action ? `<div class="pt-3">${action}</div>` : ''}</div>`;
 
 /** Numero grande con etichetta e unità. */
 const stat = (value, label, unit = '', cls = 'text-5xl') =>

@@ -5,7 +5,7 @@ const saved = (() => {
 })();
 
 const state = {
-  lang: 'en', theme: 'system', units: 'km', tone: 'bold', ...saved,
+  lang: 'en', theme: 'system', units: 'km', ...saved,
   account: 'active', recap: 'together', offline: false, noGps: false, crowd: 'few',
   tab: 'map', stack: [], sheet: null, toast: null, sportMenu: false,
   sport: 'RUNNING', filter: 'ALL', pan: { x: 0, y: 0 }, zoom: 1,
@@ -39,6 +39,8 @@ const freshLive = () => ({ km: 4.21, sec: 1458, cheers: 1, paused: false, mapOpe
 // --- Disegno --------------------------------------------------------------------
 
 const currentRoute = () => state.stack.at(-1) || { name: state.tab };
+/** Schermate forti, da capire al volo. Tutte le altre sono calme: fondo grigio, card, testi più piccoli. */
+const BOLD_SCREENS = ['login', 'map', 'countdown', 'live', 'recap'];
 let motion = '';
 
 const isDark = () => {
@@ -66,7 +68,7 @@ function render() {
   app.classList.toggle('dark', isDark());
   app.lang = state.lang;
   app.dataset.status = screen.status;
-  app.innerHTML = `<div class="flex-1 min-h-0 flex flex-col ${isCalm() ? 'calm bg-bg' : ''} ${motion === 'push' ? 'enter-right' : ''}">${screen.html}${screen.tabs ? tabBar() : ''}</div>${sheet}${toast}${state.system ? systemAlert(state.system) : ''}`;
+  app.innerHTML = `<div class="flex-1 min-h-0 flex flex-col ${BOLD_SCREENS.includes(route.name) ? '' : 'calm bg-bg'} ${motion === 'push' ? 'enter-right' : ''}">${screen.html}${screen.tabs ? tabBar() : ''}</div>${sheet}${toast}${state.system ? systemAlert(state.system) : ''}`;
   app.querySelectorAll('[data-scroll]').forEach((el) => {
     const key = el.dataset.scroll;
     if (key.startsWith('chat-') && !(key in scroll)) el.scrollTop = el.scrollHeight;
@@ -127,8 +129,8 @@ function zoomAt(factor, clientX, clientY) {
 
 function save() {
   try {
-    const { lang: l, theme, units, tone } = state;
-    localStorage.setItem('werun-mockup', JSON.stringify({ lang: l, theme, units, tone }));
+    const { lang: l, theme, units } = state;
+    localStorage.setItem('werun-mockup', JSON.stringify({ lang: l, theme, units }));
   } catch { /* senza memoria il mockup riparte dai valori iniziali */ }
 }
 
@@ -461,7 +463,6 @@ const ACTIONS = {
   theme: (value) => { state.theme = value; save(); render(); },
   lang: (value) => { state.lang = value; save(); render(); },
   units: (value) => { state.units = value; save(); render(); },
-  tone: (value) => { state.tone = value; save(); render(); },
 
   // Solo del pannello di controllo
   account: (value) => {
@@ -650,8 +651,6 @@ function drawPanel() {
   const route = currentRoute();
   const current = state.sheet?.name === 'visibility' ? 'visibility' : state.picked ? 'select' : route.flow || route.name;
   document.getElementById('panel-body').innerHTML = `
-    <h3>Tono, da scegliere</h3>${pills([['bold', "Com'è ora"], ['calm', 'Più calmo']], state.tone, 'tone')}
-    <p class="hint">Cambia le schermate da leggere con calma: attività, persone, chat, profilo, accesso. Mappa, corsa e riepilogo restano uguali.</p>
     ${JUMPS.map(([title, screens]) => `<h3>${title}</h3>${pills(screens, current, 'jump')}`).join('')}
     <p class="hint">Dove serve un codice va bene qualsiasi numero di 6 cifre; con 000000 si vede l'errore.</p>
     <h3>Tema</h3>${pills([['system', 'Come il telefono'], ['light', 'Chiaro'], ['dark', 'Scuro']], state.theme, 'theme')}
