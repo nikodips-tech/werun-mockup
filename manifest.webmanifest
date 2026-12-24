@@ -1,0 +1,9 @@
+{
+  "name": "WeRun",
+  "short_name": "WeRun",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#2340e8",
+  "theme_color": "#2340e8",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}

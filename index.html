@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup di WeRun</title>
+<meta name="robots" content="noindex">
+<!-- Aggiunto alla schermata Home parte a tutto schermo, come un'app -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WeRun">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Mockup navigabile dell'app mobile WeRun, social fitness per chi corre e pedala. Si prova in una cornice da telefono: mappa, attività in corso, riepilogo, persone, chat, profilo, badge, registrazione e impostazioni, in inglese e italiano, tema chiaro e scuro. Sotto, il logo e i colori. Prototipo, wireframe, UI design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+
+<style type="text/tailwindcss">
+/* I token dell'app, con un nome per ruolo. Nell'app: theme di tailwind.config.ts e variabili in global.css. 
+   `inline` serve: i valori dei due temi stanno in #app, e senza verrebbero cercati in :root, dove non ci sono. */
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #15161d;
+
+  /* Sfondi, testi, linee */
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-border: var(--c-border);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-faint: var(--c-faint);
+  --color-scrim: var(--c-scrim);
+
+  /* Blu: io. La mia posizione, il mio percorso, quello che faccio */
+  --color-me: var(--c-me);
+  --color-on-me: #ffffff;
+  --color-on-me-dim: #d5dbff;
+  --color-me-ink: var(--c-me-ink);
+  --color-me-soft: var(--c-me-soft);
+  --color-pause: #3b3d4a;
+
+  /* Rosa: gli altri. Chi è fuori, gli amici, gli incontri */
+  --color-people: var(--c-people);
+  --color-on-people: #2a0710;
+  --color-people-ink: var(--c-people-ink);
+  --color-people-soft: var(--c-people-soft);
+
+  /* Giallo: il tifo */
+  --color-cheer: #ffc72e;
+  --color-on-cheer: #2b1d00;
+  --color-cheer-ink: var(--c-cheer-ink);
+  --color-cheer-soft: var(--c-cheer-soft);
+
+  /* Sport: solo sul tondo con l'icona, mai su testi o comandi */
+  --color-run: var(--c-run);
+  --color-on-run: var(--c-on-run);
+  --color-ride: var(--c-ride);
+  --color-on-ride: var(--c-on-ride);
+  --color-trail: var(--c-trail);
+  --color-on-trail: #2b1200;
+
+  --color-negative: #b3261e;
+  --color-on-negative: #ffffff;
+  --color-negative-ink: var(--c-negative-ink);
+
+  --color-map-land: var(--c-map-land);
+
+  /* Barlow Condensed per titoli e numeri, Figtree per il testo */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+  --shadow-float: 0 2px 12px rgb(0 0 0 / .16);
+}
+/* Nell'app: useSafeAreaInsets e showsScrollIndicator={false} */
+@utility pt-safe { padding-top: var(--safe-top); }
+@utility pb-safe { padding-bottom: var(--safe-bottom); }
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+</style>
+
+<style>
+/* Valori dei token nei due temi */
+#app {
+  --c-bg: #ffffff; --c-surface: #f3f3f6; --c-surface-2: #e6e6ec; --c-border: #e2e2e8;
+  --c-ink: #15161d; --c-muted: #5a5c6b; --c-faint: #a3a5b3; --c-scrim: rgb(10 10 16 / .5);
+  --c-me: #2340e8; --c-me-ink: #2340e8; --c-me-soft: #e8ebff;
+  --c-people: #ff5c7a; --c-people-ink: #c4123f; --c-people-soft: #ffe6eb;
+  --c-cheer-ink: #7a5300; --c-cheer-soft: #fff1c4; --c-negative-ink: #b3261e;
+  --c-run: #08734a; --c-on-run: #ffffff;
+  --c-ride: #7b1e8c; --c-on-ride: #ffffff;
+  --c-trail: #ff8a1f;
+  --c-map-land: #ebecf0; --c-map-road: #ffffff; --c-map-park: #cfe8c6; --c-map-path: #8dbb80;
+  --c-map-water: #b3dcf3; --c-map-sand: #f6e8c4;
+}
+#app.dark {
+  --c-bg: #101116; --c-surface: #1b1c24; --c-surface-2: #2a2c37; --c-border: #2a2c37;
+  --c-ink: #f5f5f8; --c-muted: #a9abba; --c-faint: #6b6e7f; --c-scrim: rgb(0 0 0 / .65);
+  --c-me: #3148f0; --c-me-ink: #9aa8ff; --c-me-soft: #1e2348;
+  --c-people: #ff5c7a; --c-people-ink: #ff93a7; --c-people-soft: #40141f;
+  --c-cheer-ink: #ffd566; --c-cheer-soft: #382b08; --c-negative-ink: #ff8a80;
+  --c-run: #4ed494; --c-on-run: #06291a;
+  --c-ride: #cf9bff; --c-on-ride: #2b0a33;
+  --c-trail: #ff9d45;
+  --c-map-land: #1c1e27; --c-map-road: #31343f; --c-map-park: #1d3a2b; --c-map-path: #3f7257;
+  --c-map-water: #14324a; --c-map-sand: #3b3526;
+}
+#app { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--c-bg); color: var(--c-ink); font: 400 16px/1.4 'Figtree', system-ui, sans-serif; }
+#app button { cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#app :focus-visible, .page :focus-visible { outline: 3px solid var(--c-me-ink, var(--p-me)); outline-offset: 2px; }
+
+/* Movimento: nell'app lo fanno expo-router e Reanimated */
+@keyframes enter-right { from { transform: translateX(32px); opacity: 0; } }
+@keyframes enter-up { from { transform: translateY(48px); opacity: 0; } }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } }
+@keyframes me-pulse { 70%, 100% { box-shadow: 0 0 0 20px rgb(63 89 255 / 0); } }
+.enter-right { animation: enter-right .22s ease-out; }
+.enter-up { animation: enter-up .24s ease-out; }
+.pop { animation: pop .3s cubic-bezier(.2, 1.4, .5, 1); }
+.me-marker { box-shadow: 0 0 0 0 rgb(63 89 255 / .5); animation: me-pulse 2.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .enter-right, .enter-up, .pop, .me-marker { animation: none; } }
+
+/* ---- Da qui in giù la pagina del mockup, non l'app ---- */
+:root { color-scheme: light dark; --p-bg: light-dark(#dfe1ea, #07080b); --p-ink: light-dark(#15161d, #f5f5f8);
+  --p-muted: light-dark(#4b4d5c, #a9abba); --p-card: light-dark(#ffffff, #1b1c24); --p-line: light-dark(#c6c8d4, #343744); --p-me: light-dark(#2340e8, #9aa8ff); }
+:root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--p-bg); color: var(--p-ink); font: 400 16px/1.5 'Figtree', system-ui, sans-serif; overflow-x: clip; }
+.page { box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+.stage { display: flex; justify-content: center; align-items: flex-start; gap: 40px; }
+#phone { position: relative; box-sizing: content-box; width: 390px; height: 844px; flex: none; overflow: hidden;
+  border: 11px solid #0c0d11; border-radius: 58px; background: #0c0d11; --safe-top: 50px; --safe-bottom: 22px; }
+#phone > #app { border-radius: 47px; }
+#statusbar { position: absolute; inset: 0 0 auto; z-index: 50; height: 50px; padding: 6px 30px 0 38px; box-sizing: border-box; display: flex;
+  align-items: center; justify-content: space-between; font: 600 16px/1 'Figtree', system-ui, sans-serif; pointer-events: none; color: #15161d; }
+#app.dark[data-status=ink] ~ #statusbar, #app[data-status=light] ~ #statusbar { color: #fff; }
+#statusbar svg { height: 13px; width: auto; }
+#panel { flex: 1 1 260px; max-width: 420px; min-width: 0; }
+#panel h1 { font: 700 44px/1 'Barlow Condensed', sans-serif; margin: 8px 0 8px; }
+#panel p { margin: 0; color: var(--p-muted); }
+#panel .hint { font-size: 15px; margin-top: 8px; }
+#panel h3 { font: 600 16px/1.3 'Figtree', sans-serif; margin: 22px 0 8px; }
+.p-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.p-pills button, #options { font: 600 15px/1 'Figtree', sans-serif; min-height: 44px; padding: 0 14px; border-radius: 22px;
+  border: 1.5px solid var(--p-line); background: var(--p-card); color: var(--p-ink); cursor: pointer; }
+.p-pills [aria-pressed=true] { background: var(--p-ink); color: var(--p-bg); border-color: var(--p-ink); }
+.bar, .phone-only { display: none; }
+
+.brand { padding-top: 48px; }
+.brand h2 { font: 700 40px/1.05 'Barlow Condensed', sans-serif; margin: 0 0 8px; }
+.brand > p { margin: 0 0 22px; color: var(--p-muted); max-width: 66ch; }
+#colors { display: flex; flex-wrap: wrap; gap: 16px; }
+.sports { background: var(--p-card); }
+.sports span { display: flex; align-items: center; gap: 10px; }
+.sports i { width: 16px; height: 16px; border-radius: 50%; }
+#mark { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; background: var(--p-card); border-radius: 20px; padding: 24px; }
+.mark-big { display: flex; align-items: center; gap: 16px; height: 110px; }
+.mark-big svg { width: 132px; height: 99px; }
+.mark-big strong { font: 700 56px/1 'Barlow Condensed', sans-serif; }
+.mark-row { display: flex; align-items: center; gap: 14px; }
+.mark-app { width: 64px; height: 64px; border-radius: 15px; background: #2340e8; display: flex; align-items: center; justify-content: center; flex: none; }
+.mark-app svg { width: 46px; height: 35px; }
+.mark-app-s { width: 32px; height: 32px; border-radius: 8px; } .mark-app-s svg { width: 24px; height: 18px; }
+#colors { margin-top: 16px; }
+#colors div { flex: 1 1 220px; min-width: 0; border-radius: 20px; padding: 20px 24px; min-height: 132px; box-sizing: border-box; }
+#colors strong { display: block; font: 700 32px/1.1 'Barlow Condensed', sans-serif; }
+
+/* Sul telefono vero l'app riempie tutto lo schermo; le opzioni si aprono dall'ultima riga del profilo */
+@media (max-width: 719px) {
+  html, body { overscroll-behavior: none; }
+  .page { padding: 0; }
+  .stage { display: block; }
+  #phone { position: fixed; inset: 0 0 auto; width: 100%; height: 100vh; height: 100dvh; border: 0; border-radius: 0;
+    --safe-top: max(10px, env(safe-area-inset-top)); --safe-bottom: max(10px, env(safe-area-inset-bottom)); }
+  #phone > #app { border-radius: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  #statusbar { display: none; }
+  .phone-only { display: block; }
+  #panel, .brand { display: none; padding: 20px 16px; box-sizing: border-box; max-width: none; }
+  .panel-open #phone { display: none; }
+  .panel-open #panel, .panel-open .brand { display: block; }
+  .panel-open .bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; font-weight: 600;
+    padding: max(8px, env(safe-area-inset-top)) 16px 8px; background: var(--p-bg); }
+}
+@media (min-width: 720px) and (max-width: 860px) { .stage { gap: 20px; } .page { padding-inline: 12px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="bar"><span>Mockup di WeRun</span><button type="button" id="options" data-act="panel">Torna all'app</button></div>
+  <div class="stage">
+    <div id="phone">
+      <div id="app"></div>
+      <div id="statusbar" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 66 13" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.500" width="3" height="7.500" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><rect x="38.500" y=".5" width="23" height="12" rx="3.500" fill="none" stroke="currentColor"/><rect x="40.500" y="2.500" width="16" height="8" rx="2"/><rect x="63" y="4.500" width="2" height="4" rx="1"/></svg></div>
+    </div>
+    <aside id="panel">
+      <h1>WeRun</h1>
+      <p>L'app si usa come sul telefono: tocca, trascina la mappa, tieni premuto per finire. Persone, messaggi e luoghi sono inventati.</p>
+      <div id="panel-body"></div>
+    </aside>
+  </div>
+  <section class="brand">
+    <h2>Il cinque</h2>
+    <p>Due V sono due persone con le braccia alzate: si battono il cinque e insieme fanno la W. Regge anche a misura di icona, dove nel logo di oggi gamba e bici spariscono.</p>
+    <div id="mark"></div>
+    <div id="colors">
+      <div style="background:#2340e8;color:#fff"><strong>Blu, io</strong>La mia posizione, il mio percorso, i miei comandi. Sulle mappe il puntino blu sei già tu.</div>
+      <div style="background:#ff5c7a;color:#2a0710"><strong>Rosa, gli altri</strong>Chi è fuori, gli amici, gli incontri. L'arancio di prima ricordava Strava.</div>
+      <div style="background:#ffc72e;color:#2b1d00"><strong>Giallo, il tifo</strong>Solo per gli incoraggiamenti, così si nota subito quando arriva.</div>
+      <div class="sports"><strong>Un colore per sport</strong><span><i style="background:#08734a"></i>Corsa</span><span><i style="background:#7b1e8c"></i>Bici</span><span><i style="background:#ff8a1f"></i>Trail</span></div>
+    </div>
+  </section>
+</main>
+<script src="icons.js"></script>
+<script src="strings.js"></script>
+<script src="data.js"></script>
+<script src="components.js"></script>
+<script src="screens.js"></script>
+<script src="screens-account.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
