@@ -5,7 +5,7 @@ const saved = (() => {
 })();
 
 const state = {
-  lang: 'en', theme: 'system', units: 'km', ...saved,
+  lang: 'en', theme: 'system', units: 'km', tone: 'bold', ...saved,
   account: 'active', recap: 'together', offline: false, noGps: false, crowd: 'few',
   tab: 'map', stack: [], sheet: null, toast: null, sportMenu: false,
   sport: 'RUNNING', filter: 'ALL', pan: { x: 0, y: 0 }, zoom: 1,
@@ -66,7 +66,7 @@ function render() {
   app.classList.toggle('dark', isDark());
   app.lang = state.lang;
   app.dataset.status = screen.status;
-  app.innerHTML = `<div class="flex-1 min-h-0 flex flex-col ${motion === 'push' ? 'enter-right' : ''}">${screen.html}${screen.tabs ? tabBar() : ''}</div>${sheet}${toast}${state.system ? systemAlert(state.system) : ''}`;
+  app.innerHTML = `<div class="flex-1 min-h-0 flex flex-col ${isCalm() ? 'calm bg-bg' : ''} ${motion === 'push' ? 'enter-right' : ''}">${screen.html}${screen.tabs ? tabBar() : ''}</div>${sheet}${toast}${state.system ? systemAlert(state.system) : ''}`;
   app.querySelectorAll('[data-scroll]').forEach((el) => {
     const key = el.dataset.scroll;
     if (key.startsWith('chat-') && !(key in scroll)) el.scrollTop = el.scrollHeight;
@@ -127,8 +127,8 @@ function zoomAt(factor, clientX, clientY) {
 
 function save() {
   try {
-    const { lang: l, theme, units } = state;
-    localStorage.setItem('werun-mockup', JSON.stringify({ lang: l, theme, units }));
+    const { lang: l, theme, units, tone } = state;
+    localStorage.setItem('werun-mockup', JSON.stringify({ lang: l, theme, units, tone }));
   } catch { /* senza memoria il mockup riparte dai valori iniziali */ }
 }
 
@@ -461,6 +461,7 @@ const ACTIONS = {
   theme: (value) => { state.theme = value; save(); render(); },
   lang: (value) => { state.lang = value; save(); render(); },
   units: (value) => { state.units = value; save(); render(); },
+  tone: (value) => { state.tone = value; save(); render(); },
 
   // Solo del pannello di controllo
   account: (value) => {
@@ -649,6 +650,8 @@ function drawPanel() {
   const route = currentRoute();
   const current = state.sheet?.name === 'visibility' ? 'visibility' : state.picked ? 'select' : route.flow || route.name;
   document.getElementById('panel-body').innerHTML = `
+    <h3>Tono, da scegliere</h3>${pills([['bold', "Com'è ora"], ['calm', 'Più calmo']], state.tone, 'tone')}
+    <p class="hint">Cambia le schermate da leggere con calma: attività, persone, chat, profilo, accesso. Mappa, corsa e riepilogo restano uguali.</p>
     ${JUMPS.map(([title, screens]) => `<h3>${title}</h3>${pills(screens, current, 'jump')}`).join('')}
     <p class="hint">Dove serve un codice va bene qualsiasi numero di 6 cifre; con 000000 si vede l'errore.</p>
     <h3>Tema</h3>${pills([['system', 'Come il telefono'], ['light', 'Chiaro'], ['dark', 'Scuro']], state.theme, 'theme')}
@@ -656,7 +659,7 @@ function drawPanel() {
     <h3>Chi usa l'app</h3>${pills([['active', 'Ha già amici'], ['new', 'Appena iscritto']], state.account, 'account')}
     <h3>Persone sulla mappa</h3>${pills([['few', 'Poche persone'], ['many', 'Tante persone']], state.crowd, 'crowd')}
     <p class="hint">Con la rotella o due dita si ingrandisce: dove si dirada, i puntini tornano icone.</p>
-    <h3>Riepilogo</h3>${pills([['together', 'Con qualcuno'], ['alone', 'Da solo'], ['waiting', 'Senza rete'], ['interrupted', 'App chiusa dal telefono']], state.recap, 'recapScene')}
+    <h3>Riepilogo</h3>${pills([['one', 'Con una persona'], ['together', 'Con tre persone'], ['group', 'Con un gruppo'], ['alone', 'Da solo'], ['waiting', 'Senza rete'], ['interrupted', 'App chiusa dal telefono']], state.recap, 'recapScene')}
     <h3>Problemi</h3><div class="p-pills"><button type="button" ${act('offline')} aria-pressed="${state.offline}">Mappa senza rete</button><button type="button" ${act('noGps')} aria-pressed="${state.noGps}">GPS perso in corsa</button>
       <button type="button" ${act('phoneLocation', 'denied')} aria-pressed="${state.location === 'denied'}">Posizione negata</button><button type="button" ${act('phoneLocation', 'off')} aria-pressed="${state.location === 'off'}">Posizione spenta</button>
       <button type="button" ${act('phoneNotifications')} aria-pressed="${state.notifications === 'denied'}">Notifiche negate</button><button type="button" ${act('expire')} aria-pressed="${Boolean(route.expired)}">Sessione scaduta</button></div>`;

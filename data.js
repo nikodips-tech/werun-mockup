@@ -10,6 +10,7 @@ const PEOPLE = {
   ruby: { id: 'ruby', name: 'Ruby', full: 'Ruby Walsh', bg: '#D8CCFF', skin: '#F4CDB0', hair: '#E0B25A', style: 'bun', shirt: '#7C2D92' },
   leo: { id: 'leo', name: 'Leo', full: 'Leo Marino', bg: '#C9E7FA', skin: '#E3AE86', hair: '#3A261A', style: 'curly', shirt: '#EA580C' },
   priya: { id: 'priya', name: 'Priya', full: 'Priya Raman', bg: '#FFC9D4', skin: '#A86B43', hair: '#1D1210', style: 'long', shirt: '#CA8A04' },
+  zoe: { id: 'zoe', name: 'Zoe', full: 'Zoe Lindqvist', bg: '#F6D6F0', skin: '#F3C9A8', hair: '#8A4B2A', style: 'curly', shirt: '#0E7490' },
   aiko: { id: 'aiko', name: 'Aiko', full: 'Aiko Mori', bg: '#CDEBD0', skin: '#F0C9A4', hair: '#1B1518', style: 'bun', shirt: '#1D4ED8' },
 };
 
@@ -42,12 +43,13 @@ const CROWD = (() => {
 })();
 const runnerById = (id) => [...RUNNERS, ...CROWD].find((r) => r.id === id);
 
-// Attività dalla più recente. `ago`: giorni fa. `path`: percorso in un riquadro 100×100.
+// Attività dalla più recente. `ago`: giorni fa. `path`: percorso in un riquadro 100×100. `who` e `min`: chi
+// ha corso con me più a lungo, `also` gli altri. `met` conta anche chi ho solo incrociato.
 const ACTIVITIES = [
-  { id: 'a1', sport: 'RUNNING', ago: 0, at: '06:40', km: 5.24, sec: 1702, who: 'aiko', min: 24, met: 3, cheers: 2, path: 'M60 90 C69 64 55 41 62 14 C64 9 54 11 48 15 S40 23 36 26' },
-  { id: 'a2', sport: 'CYCLING', ago: 2, at: '17:15', km: 24.6, sec: 3780, who: 'jack', min: 19, met: 2, cheers: 1, path: 'M10 60 C20 20 50 12 66 24 S92 50 80 68 S40 92 24 80 S8 72 10 60' },
-  { id: 'a3', sport: 'RUNNING', ago: 4, at: '05:48', km: 6.1, sec: 2044, who: 'mia', min: 17, met: 2, cheers: 3, path: 'M20 88 C16 66 30 60 28 44 S40 14 58 18 S72 40 86 36' },
-  { id: 'a4', sport: 'RUNNING', ago: 5, at: '18:05', km: 4.8, sec: 1608, who: 'priya', min: 18, met: 4, cheers: 0, path: 'M12 40 C30 30 42 52 56 44 S70 20 86 28 S78 66 60 70 S28 72 20 86' },
+  { id: 'a1', sport: 'RUNNING', ago: 0, at: '06:40', km: 5.24, sec: 1702, who: 'aiko', min: 24, also: [['ben', 11], ['zoe', 7]], met: 4, cheers: 2, path: 'M60 90 C69 64 55 41 62 14 C64 9 54 11 48 15 S40 23 36 26' },
+  { id: 'a2', sport: 'CYCLING', ago: 2, at: '17:15', km: 24.6, sec: 3780, who: 'jack', min: 19, also: [['ben', 8]], met: 2, cheers: 1, path: 'M10 60 C20 20 50 12 66 24 S92 50 80 68 S40 92 24 80 S8 72 10 60' },
+  { id: 'a3', sport: 'RUNNING', ago: 4, at: '05:48', km: 6.1, sec: 2044, who: 'mia', min: 17, also: [['leo', 7]], met: 2, cheers: 3, path: 'M20 88 C16 66 30 60 28 44 S40 14 58 18 S72 40 86 36' },
+  { id: 'a4', sport: 'RUNNING', ago: 5, at: '18:05', km: 4.8, sec: 1608, who: 'priya', min: 18, also: [['mia', 12], ['leo', 8]], met: 4, cheers: 0, path: 'M12 40 C30 30 42 52 56 44 S70 20 86 28 S78 66 60 70 S28 72 20 86' },
   { id: 'a5', sport: 'RUNNING', ago: 8, at: '06:10', km: 7.4, sec: 2516, who: 'mia', min: 14, met: 1, cheers: 1, path: 'M50 90 C30 84 14 64 24 44 S52 12 70 20 S90 52 78 70 S62 90 50 90' },
   { id: 'a6', sport: 'CYCLING', ago: 11, at: '16:30', km: 27.3, sec: 4310, who: 'ben', min: 12, met: 1, cheers: 0, path: 'M8 82 C24 78 22 52 38 50 S56 62 64 44 S74 14 92 12' },
   { id: 'a7', sport: 'RUNNING', ago: 13, at: '18:20', km: 3.9, sec: 1330, who: 'ruby', min: 9, met: 2, cheers: 1, path: 'M18 20 C40 14 44 36 60 36 S88 44 82 62 S52 74 40 88' },
@@ -55,6 +57,9 @@ const ACTIVITIES = [
   { id: 'a9', sport: 'RUNNING', ago: 18, at: '18:40', km: 3.1, sec: 1112, who: 'mia', min: 6, met: 1, cheers: 0, path: 'M22 70 C26 40 48 30 60 40 S78 70 88 58' },
   { id: 'a10', sport: 'RUNNING', ago: 21, at: '18:10', km: 2.4, sec: 902, who: null, min: 0, met: 0, cheers: 0, path: 'M24 76 C34 60 30 40 48 36 S72 44 78 26' },
 ];
+
+// Un'uscita di gruppo, per vedere il riepilogo con tante persone
+const GROUP = [['aiko', 24], ['ben', 22], ['zoe', 21], ['mia', 19], ['leo', 16], ['ruby', 12], ['jack', 9], ['priya', 6]];
 
 const FRIENDS = ['mia', 'jack', 'ben', 'ruby', 'leo'];
 
@@ -76,6 +81,7 @@ const FRIEND_ACTIVITIES = {
   leo: [],
   priya: [{ id: 'p1', sport: 'RUNNING', ago: 5, km: 6.3, sec: 2085, fives: 0, path: ACTIVITIES[3].path }],
   aiko: [],
+  zoe: [],
 };
 
 // Messaggi: `me` se è mio, testo [inglese, italiano], `ago` in giorni.
@@ -100,11 +106,14 @@ const CHATS = {
   ] },
   leo: { unread: 0, msgs: [] },
   priya: { unread: 0, msgs: [] },
+  aiko: { unread: 0, msgs: [] },
+  zoe: { unread: 0, msgs: [] },
 };
 
 // Avanzamento dei badge: quello che si può si calcola dalle attività, il resto è inventato.
 const totalKm = ACTIVITIES.reduce((sum, a) => sum + a.km, 0);
-const timesWith = ACTIVITIES.reduce((m, a) => (a.who ? { ...m, [a.who]: (m[a.who] || 0) + 1 } : m), {});
+const everyone = ACTIVITIES.flatMap((a) => [a.who, ...(a.also || []).map(([id]) => id)]).filter(Boolean);
+const timesWith = everyone.reduce((m, id) => ({ ...m, [id]: (m[id] || 0) + 1 }), {});
 const BADGE_PROGRESS = {
   'first-company': { earned: 18 },
   'side-by-side': { earned: 0 },

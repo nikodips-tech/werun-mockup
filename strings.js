@@ -173,6 +173,14 @@ const STRINGS = {
   minSide: ['{n} minutes side by side', '{n} minuti fianco a fianco'],
   addFriend: ['Add {name} as a friend', 'Chiedi amicizia a {name}'],
   acceptFriend: ["Accept {name}'s request", 'Accetta la richiesta di {name}'],
+  // Più persone: `a` sono i primi nomi
+  namesAnd: ['{a} and {b}', '{a} e {b}'],
+  namesMore: ['{a} and {n} more', '{a} e altre {n} persone'],
+  namesMore1: ['{a} and 1 more', "{a} e un'altra persona"],
+  minTogether: ['{n} min together', '{n} min insieme'],
+  add: ['Add', 'Aggiungi'],
+  sent: ['Sent', 'Inviata'],
+  seeAll: ['See all {n}', 'Vedi tutti e {n}'],
   requestSent: ['Request sent', 'Richiesta inviata'],
   requestSentHint: ["You'll be friends when {name} says yes.", 'Sarete amici quando {name} accetta.'],
   soloTitle: ['Nice one, {name}.', 'Bel lavoro, {name}.'],
@@ -290,6 +298,8 @@ const STRINGS = {
   opensBrowser: ['It opens in the browser', 'Si apre nel browser'],
   saved: ['Saved', 'Salvato'],
   // Solo del mockup, non va nell'app
+  toneBold: ['As it is', "Com'è ora"],
+  toneCalm: ['Calmer', 'Più calmo'],
   mockupOptions: ['Mockup options', 'Opzioni del mockup'],
   notifyCheers: ['Cheers', 'Tifo'],
   notifyCheersHint: ['Someone cheers for you while you are out', 'Qualcuno fa il tifo mentre sei fuori'],

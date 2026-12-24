@@ -114,6 +114,8 @@
   --c-map-land: #1c1e27; --c-map-road: #31343f; --c-map-park: #1d3a2b; --c-map-path: #3f7257;
   --c-map-water: #14324a; --c-map-sand: #3b3526;
 }
+/* Tono calmo: fondo grigio chiarissimo e card bianche. Nel tema scuro i colori sono già questi */
+#app:not(.dark) .calm { --c-bg: #f4f4f7; --c-surface: #ffffff; }
 #app { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden;
   background: var(--c-bg); color: var(--c-ink); font: 400 16px/1.4 'Figtree', system-ui, sans-serif; }
 #app button { cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
